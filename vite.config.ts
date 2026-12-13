@@ -19,6 +19,7 @@ function offlineSupport(): Plugin {
       const precacheUrls = [
         ...new Set([
           basePath,
+          `${basePath}favicon.svg`,
           ...files.map(file => `${basePath}${file}`),
         ]),
       ]
@@ -32,7 +33,7 @@ function offlineSupport(): Plugin {
       }
 
       const cacheName = `preset-library-${buildHash.digest('hex').slice(0, 12)}`
-      const appShell = `${basePath}index.html`
+      const appShell = basePath
 
       this.emitFile({
         type: 'asset',
@@ -80,7 +81,8 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith(
-    caches.match(request).then(cached => cached ?? fetch(request)),
+    caches.match(request, { ignoreVary: true })
+      .then(cached => cached ?? fetch(request)),
   )
 })
 `,
