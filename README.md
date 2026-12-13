@@ -168,30 +168,28 @@ nao tem como obter os arquivos do app.
 
 ## Seed inicial
 
-Na inicializacao, a aplicacao executa um seed local.
+### Adicionar ou alterar um amplificador da seed
 
-O seed garante:
+1. Coloque a imagem em `src/assets/amps/`.
+2. Em `src/data/ampImages.ts`, importe a imagem e adicione ou altere sua entrada em `ampImages` (`id`, `label` e `src`).
+3. Em `src/database/seed.ts`, adicione ou altere a entrada correspondente em `seedAmps` (`id`, `name`, `brand`, `image` e `description`). Para usar a imagem, informe `imageById['id-da-imagem'] ?? defaultAmpImage`.
+4. Para um amplificador novo, use um `id` unico e estavel. Nao reutilize o ID de outro amplificador.
 
-- amplificadores iniciais no banco local
-- uma setlist padrao chamada `My Presets`
-- presets iniciais de exemplo, caso ainda nao existam presets
-
-Amplificadores iniciais:
-
-- Two Rock Studio Signature
-- EVH 5150 III
-- Marshall JCM 800
-- Fender Deluxe Reverb 65
-- Vox AC30
-- Outro
-
-Nesta versao, todos os amplificadores usam uma imagem generica versionada:
+Exemplo de imagem:
 
 ```txt
-src/assets/amps/no_image.jpg
+src/assets/amps/meu-amplificador.webp
 ```
 
-As imagens especificas dos amplificadores nao fazem parte do commit da v1.0.0.
+### Alterar presets de exemplo da seed
+
+Em `src/database/seed.ts`, edite a lista passada para `db.presets.bulkAdd`. O campo `ampId` deve corresponder ao `id` de um amplificador em `seedAmps`.
+
+### Importante sobre dados ja salvos
+
+- Amplificadores da seed com IDs novos sao adicionados ao banco local existente.
+- Alterar dados de um amplificador cujo ID ja existe ou alterar os presets de exemplo nao atualiza registros ja salvos. A seed de presets so roda quando ainda nao ha presets.
+- Para ver a seed atualizada como numa primeira instalacao, faca backup e limpe os dados do site no navegador. Isso apaga os dados locais desse app; depois, abra o app novamente para executar a seed.
 
 ## Formato do backup
 

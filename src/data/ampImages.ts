@@ -27,22 +27,22 @@ export const ampImages = [
   },
   {
     id: 'vox-ac30',
-    label: 'Vox AC30',
+    label: 'Vox AC30 (A)',
     src: voxAc30Img,
   },
   {
     id: 'vox-ac30-2',
-    label: 'Vox AC30 2',
+    label: 'Vox AC30 (B)',
     src: voxAc30Img2,
   },
   {
     id: 'two-rock-studio-signature',
-    label: 'Two Rock Studio Signature',
+    label: 'Two Rock Studio Signature (A)',
     src: twoRockStudioSignatureImg,
   },
   {
     id: 'two-rock-studio-signature-2',
-    label: 'Two Rock Studio Signature 2',
+    label: 'Two Rock Studio Signature (B)',
     src: twoRockStudioSignatureImg2,
   },
   {

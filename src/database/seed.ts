@@ -13,21 +13,21 @@ const imageById = Object.fromEntries(
 const seedAmps = [
   {
     id: '1',
-    name: 'Studio Signature',
-    brand: 'Two Rock',
+    name: 'Deluxe Reverb 65',
+    brand: 'Fender',
     image:
-      imageById['two-rock-studio-signature'] ??
+      imageById['fender-65-deluxe-reverb'] ??
       defaultAmpImage,
-    description: 'Amp boutique limpo e fusion moderno',
+    description: 'Um clássico dos anos 60, conhecido pelo clean cristalino, brilho característico e reverb de mola icônico',
   },
   {
     id: '2',
-    name: '5150 III',
-    brand: 'EVH',
+    name: 'AC30',
+    brand: 'Vox',
     image:
-      imageById['evh-5150-iii'] ??
+      imageById['vox-ac30'] ??
       defaultAmpImage,
-    description: 'High gain moderno para metal',
+    description: 'Ícone britânico desde os anos 60, famoso pelo timbre brilhante, aberto e pelos agudos cintilantes (chime)',
   },
   {
     id: '3',
@@ -36,50 +36,32 @@ const seedAmps = [
     image:
       imageById['marshall-jcm-800'] ??
       defaultAmpImage,
-    description: 'High gain moderno para metal',
+    description: 'Um dos amplificadores mais emblemáticos do rock dos anos 80, referência em timbres britânicos de crunch e distorção',
   },
   {
     id: '4',
-    name: 'Deluxe Reverb 65',
-    brand: 'Fender',
+    name: 'Studio Signature',
+    brand: 'Two Rock',
     image:
-      imageById['fender-65-deluxe-reverb'] ??
+      imageById['two-rock-studio-signature'] ??
       defaultAmpImage,
-    description: 'Amp Classico limpo e vintage',
+    description: 'Amplificador boutique americano, reconhecido pelo clean refinado, dinâmica excepcional e excelente resposta a pedais',
   },
   {
     id: '5',
-    name: 'AC30',
-    brand: 'Vox',
+    name: '5150 III',
+    brand: 'EVH',
     image:
-      imageById['vox-ac30'] ??
+      imageById['evh-5150-iii'] ??
       defaultAmpImage,
-    description: 'Amp Classico limpo e vintage',
+    description: 'Desenvolvido a partir da busca sonora de Eddie Van Halen, combina clean, crunch e high gain moderno em um amplificador versátil',
   },
   {
     id: '6',
-    name: 'Generic Amp',
+    name: 'Custom / Outro',
     brand: 'Generic',
     image: defaultAmpImage,
-    description: 'Amp genérico para presets sem amp específico',
-  },
-  {
-    id: '7',
-    name: 'Deluxe Reverb 65',
-    brand: 'Fender',
-    image:
-      imageById['fender-65-deluxe-reverb-v2'] ??
-      defaultAmpImage,
-    description: 'Amp Classico limpo e vintage',
-  },
-  {
-    id: '8',
-    name: 'JCM 800 Studio',
-    brand: 'Marshall',
-    image:
-      imageById['marshall-jcm-800-studio'] ??
-      defaultAmpImage,
-    description: 'Amp classico para rock',
+    description: 'Use no lugar de amplificadores que ainda não estão no catálogo',
   },
 ]
 
@@ -140,7 +122,7 @@ export async function seedDatabase() {
 
       name: 'Fusion Lead',
 
-      ampId: '1',
+      ampId: '4',
 
       description:
         'Lead fusion moderno',
@@ -161,7 +143,7 @@ export async function seedDatabase() {
 
       name: 'Metal Rhythm',
 
-      ampId: '2',
+      ampId: '5',
 
       description:
         'Base pesada moderna',
