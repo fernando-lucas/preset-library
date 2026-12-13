@@ -153,6 +153,19 @@ A setlist ativa e armazenada separadamente em `localStorage`, usando a chave:
 activeSetlistId
 ```
 
+## Uso offline
+
+Em producao, um Service Worker armazena em cache o HTML e os arquivos do app
+(JavaScript, CSS e imagens) para permitir a abertura e a navegacao offline. Os
+dados continuam no IndexedDB do proprio navegador; nao ha sincronizacao entre
+dispositivos.
+
+Para disponibilizar o app offline, abra-o primeiro com internet e aguarde o
+carregamento completo. A instalacao/atualizacao do cache exige HTTPS (ou
+`localhost` durante o desenvolvimento). Depois, rotas internas tambem abrem
+offline. Uma primeira visita sem internet nao e possivel, pois o navegador ainda
+nao tem como obter os arquivos do app.
+
 ## Seed inicial
 
 Na inicializacao, a aplicacao executa um seed local.
